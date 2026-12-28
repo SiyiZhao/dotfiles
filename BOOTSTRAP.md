@@ -18,7 +18,7 @@ Install the following only when needed. If network access requires
 | --- | --- |
 | Everyday work | [ChatGPT](https://chatgpt.com/download/), [Chrome](https://www.google.com/chrome/), [Obsidian](https://obsidian.md/download) |
 | Editing and web development | [VS Code](https://code.visualstudio.com/download), [Node.js with npm](https://nodejs.org/en/download) |
-| Video and remote access | [IINA](https://iina.io/), UU Remote from NetEase |
+| Video and remote access | [IINA](https://iina.io/), [网易 UU 远程](https://uuyc.163.com/) |
 | NERSC certificates | [sshproxy](https://portal.nersc.gov/cfs/mfa/) macOS universal package |
 
 ## 2. Set up the shared environment with dotfiles

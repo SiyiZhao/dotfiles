@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal configuration files and environment setup.
+Start with the [Mac setup checklist](BOOTSTRAP.md).
 
 ## Zsh
 
@@ -45,6 +45,28 @@ linked `~/.gitconfig` in this setup, which is tracked in dotfiles.
 Do not set `core.excludesFile` unless intentionally replacing the linked
 `~/.config/git/ignore`; Git uses that XDG path by default.
 
+## LaTeXmk
+
+Shared LaTeXmk configuration lives at `latexmk/.latexmkrc`: it selects XeLaTeX
+(needed by ctex / xeCJK / fontspec documents), writes output to `build/`, and
+enables SyncTeX. Link it into the home directory:
+
+```sh
+ln -s "$PWD/latexmk/.latexmkrc" "$HOME/.latexmkrc"
+```
+
+LaTeXmk reads `~/.latexmkrc` first and a project's own `.latexmkrc` afterwards,
+so a project overrides the defaults. For a pdfLaTeX-only paper, add a local
+`.latexmkrc` with:
+
+```perl
+$pdflatex = 'pdflatex -synctex=1 %O %S';
+```
+
+The VS Code LaTeX Workshop setup passes `-outdir=build` explicitly, which takes
+precedence over `$out_dir` for editor builds; the home file mainly fixes the
+engine and the location used by manual `latexmk` runs.
+
 ## Homebrew
 
 Selected packages are managed in `homebrew/Brewfile`. With Homebrew installed,
@@ -61,39 +83,8 @@ brew bundle install --file=homebrew/Brewfile --no-upgrade
 This is a curated list, not a full inventory. Avoid `brew bundle cleanup`, which
 can remove installed packages omitted from the file.
 
-## SSH Proxy (NERSC)
+## SSH
 
-`bin/sshproxy` is NERSC's [sshproxy](https://docs.nersc.gov/connect/mfa/#sshproxy)
-client script (v1.2.2), vendored verbatim so the command survives a machine
-rebuild. It exchanges your NERSC password + OTP for a short-lived certificate,
-and is what `ssh nersc` needs once the certificate has expired.
-
-`~/.local/bin` is already on `PATH` (it is added by `~/.local/bin/env`, which
-`zsh/.zshrc` sources), so install it by linking the script there:
-
-```sh
-ln -s "$PWD/bin/sshproxy" "$HOME/.local/bin/sshproxy"
-```
-
-Usage:
-
-```sh
-sshproxy        # prompts for password + OTP, writes ~/.ssh/nersc{,.pub,-cert.pub}
-ssh nersc       # ~/.ssh/config uses IdentityFile ~/.ssh/nersc
-```
-
-The certificate is valid for about 24 hours; when `ssh nersc` starts asking for
-a password + OTP again, run `sshproxy` once. Inspect the current window with:
-
-```sh
-ssh-keygen -L -f ~/.ssh/nersc-cert.pub
-```
-
-Options: `-u <user>` overrides the NERSC username (default `$USER`), `-o <file>`
-sets the key path instead of `~/.ssh/nersc`, and `-a` also loads the key into
-`ssh-agent`. If NERSC publishes a newer script, re-download it and diff against
-the vendored copy:
-
-```sh
-curl -fsSL https://portal.nersc.gov/cfs/mfa/legacy/sshproxy.sh | diff -u bin/sshproxy -
-```
+See [SSH setup](ssh/README.md) for GitHub, NERSC and Sirius.
+The existing `bin/sshproxy` is the legacy NERSC v1.2.2 script. Keep it
+as a fallback only. New Macs use the official universal package.

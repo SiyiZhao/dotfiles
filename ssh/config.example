@@ -1,0 +1,20 @@
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github
+  IdentitiesOnly yes
+
+Host nersc
+  HostName perlmutter.nersc.gov
+  User NERSC_USER
+  IdentityFile ~/.ssh/nersc
+  IdentitiesOnly yes
+  ForwardAgent no
+
+Host sirius
+  HostName SIRIUS_HOST
+  Port 2222
+  User SIRIUS_USER
+  IdentityFile ~/.ssh/id_ed25519_sirius
+  IdentitiesOnly yes
+  ForwardAgent no

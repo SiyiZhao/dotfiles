@@ -7,5 +7,5 @@ brew "git-lfs"
 # Downloads
 brew "wget"
 
-# Python
-brew "python@3.10"
+# Per-project Python versions and environments
+brew "uv"

@@ -1,9 +1,8 @@
 # SSH on a new Mac
 
-Keep keys, account names and the Sirius address outside Git. From the
-repository root, create a private directory and copy the template only
-if there is no config. For an existing file merge just the missing blocks
-above any broad defaults. Check for duplicate Host entries.
+Keep keys, account names and the Sirius address outside Git. 
+From the repository root, create a private directory and copy the template only if there is no config. 
+For an existing file merge just the missing blocks above any broad defaults. Check for duplicate Host entries.
 
 ```sh
 mkdir -p -m 700 ~/.ssh
@@ -40,6 +39,8 @@ administrator to authorize the Air's Sirius public key. Keep the Pro key.
 Test with `ssh sirius hostname`.
 
 ## NERSC
+
+Keep the legacy NERSC v1.2.2 script in `bin/sshproxy` as a fallback only.
 
 Install the macOS universal sshproxy package from
 [NERSC](https://portal.nersc.gov/cfs/mfa/). Check `type -a sshproxy` for

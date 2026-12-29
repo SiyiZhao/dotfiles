@@ -2,8 +2,8 @@
 
 ## 1. Download and install software from official sources
 
-To run step 2, you need Apple Command Line Tools, Homebrew and a local
-copy of this repository. Keep any apps you already have.
+To run step 2, you need Apple Command Line Tools, Homebrew and a local copy of this repository. 
+Keep any apps you already have.
 
 | Install first | What to do |
 | --- | --- |
@@ -25,8 +25,8 @@ Install the following only when needed. If network access requires
 
 ### Install CLI tools and Python
 
-The [Brewfile](homebrew/Brewfile) installs Git, gh, git-lfs, git-filter-repo,
-wget and uv. Use uv to install Python 3.13 alongside existing environments.
+The [Brewfile](homebrew/Brewfile) installs gh, git-lfs, git-filter-repo, wget and uv. 
+Use uv to install Python 3.13 alongside existing environments.
 Follow each project's own Python version requirements.
 
 ```sh
@@ -45,18 +45,17 @@ zsh link.zsh
 ```
 
 Review any conflicts, especially GitHub Desktop settings in ~/.gitconfig.
-The script leaves existing files untouched and reports a nonzero exit for
-conflicts. Back up originals and preserve local settings before retrying.
+The script leaves existing files untouched and reports a nonzero exit for conflicts. 
+Back up originals and preserve local settings before retrying.
 
 ```sh
 zsh link.zsh --apply
 ```
 
-Open a new terminal. Set your [Git identity](README.md#git) in
-~/.gitconfig.local and put machine-specific shell settings in ~/.zshrc.local.
-Use `gh auth login` if needed. Keep credentials and private keys outside Git.
-For [GitHub, NERSC and Sirius](ssh/README.md), fill in the SSH template
-locally and test each connection.
+Verify the Git identity with `git config --get user.name; git config --get user.email`.
+Use `gh auth login` if needed. 
+Keep credentials and private keys outside Git.
+For [GitHub, NERSC and Sirius](ssh/README.md), fill in the SSH template locally and test each connection.
 
 ### Optional setup
 
@@ -71,4 +70,4 @@ test -e ~/.oh-my-zsh || git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.g
 
 - Run `cd ~/Mars/dotfiles && zsh latexmk/check.zsh`. Expect `Page:1` for the Chinese test document.
 - Install LaTeX Workshop in VS Code. Merge [the settings](vscode/latex.json) into User Settings (JSON), preserving existing tools. Put latexmk first in the recipes list.
-- Build a paper and check the PDF, citations and SyncTeX navigation. See [the project override](README.md#latexmk) for pdfLaTeX.
+- Build a paper and check the PDF, citations and SyncTeX navigation. See [the project override](latexmk/README.md) for pdfLaTeX.

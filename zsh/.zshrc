@@ -1,3 +1,6 @@
+# Keep PATH entries unique
+typeset -U PATH path
+
 # Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="bira"
@@ -8,20 +11,19 @@ if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
   source "$ZSH/oh-my-zsh.sh"
 fi
 
-# Load the first available Conda installation.
-for _prefix in "$HOME/opt/anaconda3" "$HOME/miniforge3" "$HOME/miniconda3" "$HOME/anaconda3" /opt/anaconda3 /opt/miniconda3 /opt/homebrew/Caskroom/miniforge/base; do
-  if [[ -x "$_prefix/bin/conda" ]]; then
-    if _hook=$("$_prefix/bin/conda" shell.zsh hook 2>/dev/null); then
-      eval "$_hook"
-    elif [[ -r "$_prefix/etc/profile.d/conda.sh" ]]; then
-      source "$_prefix/etc/profile.d/conda.sh"
-    else
-      path=("$_prefix/bin" $path)
-    fi
-    break
+# Conda. Keep the installation optional so this file also works on machines
+# where Anaconda is not installed.
+if [[ -x "$HOME/opt/anaconda3/bin/conda" ]]; then
+  __conda_setup="$("$HOME/opt/anaconda3/bin/conda" shell.zsh hook 2>/dev/null)"
+  if [[ $? -eq 0 ]]; then
+    eval "$__conda_setup"
+  elif [[ -r "$HOME/opt/anaconda3/etc/profile.d/conda.sh" ]]; then
+    source "$HOME/opt/anaconda3/etc/profile.d/conda.sh"
+  else
+    path=("$HOME/opt/anaconda3/bin" $path)
   fi
-done
-unset _prefix _hook
+  unset __conda_setup
+fi
 
 # Prefer Homebrew tools to binaries provided by the base Conda environment.
 if [[ -x /opt/homebrew/bin/brew ]]; then
@@ -30,9 +32,12 @@ elif [[ -x /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# Works before any installer creates ~/.local/bin/env.
-typeset -U path
-path=("$HOME/.local/bin" $path)
+# User-installed command-line tools
+if [[ -d "$HOME/.local/bin" ]]; then
+  path+=("$HOME/.local/bin")
+fi
+
+# LaTeX
 if [[ -d /Library/TeX/texbin ]]; then
   path+=(/Library/TeX/texbin)
 fi

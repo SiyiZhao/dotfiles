@@ -52,10 +52,8 @@ conflicts. Back up originals and preserve local settings before retrying.
 zsh link.zsh --apply
 ```
 
-Open a new terminal. Check the [shared Git identity](README.md#git)
-with `git config --get user.email` and verify `git lfs version`.
-No separate Git config is needed. Put machine-specific shell settings
-in ~/.zshrc.local if needed.
+Open a new terminal. Set your [Git identity](README.md#git) in
+~/.gitconfig.local and put machine-specific shell settings in ~/.zshrc.local.
 Use `gh auth login` if needed. Keep credentials and private keys outside Git.
 For [GitHub, NERSC and Sirius](ssh/README.md), fill in the SSH template
 locally and test each connection.

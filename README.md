@@ -26,15 +26,21 @@ mkdir -p "$HOME/.config/git"
 ln -s "$PWD/git/ignore" "$HOME/.config/git/ignore"
 ```
 
-The shared file sets the commit identity and Git LFS filters. Install
-`git-lfs` from the Brewfile before working with LFS repositories.
-Verify the active identity with `git config --get user.email` in a project.
+Machine-specific settings and secrets belong in `~/.gitconfig.local`, which is
+included after the portable configuration and is not stored in this repository.
+The include does not create that file. On a new machine, replace the example
+values and create it with:
 
-No separate Git config is required on a new Mac. If ~/.gitconfig.local
-already exists, Git reads it first for machine-specific settings such as
-credential helpers. Use `git config --local` inside a project for a
-different author identity. Commands that write to `git config --global`
-can change the tracked file through the symlink.
+```sh
+(
+  umask 077
+  git config --file "$HOME/.gitconfig.local" user.name "Your Name"
+  git config --file "$HOME/.gitconfig.local" user.email "you@example.com"
+)
+```
+
+Use `--file` for these personal values: `git config --global` writes to the
+linked `~/.gitconfig` in this setup, which is tracked in dotfiles.
 
 Do not set `core.excludesFile` unless intentionally replacing the linked
 `~/.config/git/ignore`; Git uses that XDG path by default.

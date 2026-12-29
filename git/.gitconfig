@@ -1,11 +1,22 @@
+# Preserve existing machine-specific helpers when present.
+[include]
+	path = ~/.gitconfig.local
+
+[user]
+	name = Siyi Zhao
+	email = siyizhao17@gmail.com
+
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+
 [pull]
 	rebase = false
 
 [core]
 	quotepath = false
-
-[include]
-	path = ~/.gitconfig.local
 
 [alias]
     overleaf-sync = "!f() { \

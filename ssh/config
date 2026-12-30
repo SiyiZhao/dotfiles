@@ -1,0 +1,26 @@
+# NERSC
+Host nersc
+  HostName perlmutter.nersc.gov
+  User siyizhao
+  IdentityFile ~/.ssh/nersc
+  IdentitiesOnly yes
+
+# Sirius
+Host sirius
+  HostName 166.111.121.192
+  Port 2222
+  User siyizhao
+  IdentityFile ~/.ssh/id_ed25519_sirius
+  IdentitiesOnly yes
+
+# GitHub
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github
+  IdentitiesOnly yes
+
+# macOS Keychain
+Host github.com sirius
+  AddKeysToAgent yes
+  UseKeychain yes

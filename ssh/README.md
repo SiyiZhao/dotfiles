@@ -1,57 +1,205 @@
-# SSH on a new Mac
+# SSH
 
-Keep keys, account names and the Sirius address outside Git. 
-From the repository root, create a private directory and copy the template only if there is no config. 
-For an existing file merge just the missing blocks above any broad defaults. Check for duplicate Host entries.
+Shared SSH configuration is managed in `ssh/config` and linked to `~/.ssh/config` by `link.zsh`.
+
+SSH keys and certificates are generated independently on each
+machine and kept outside this repository.
+
+| Host | Authentication | Identity file |
+| --- | --- | --- |
+| NERSC | Short-lived SSH certificate | `~/.ssh/nersc` |
+| Sirius | Ed25519 key | `~/.ssh/id_ed25519_sirius` |
+| GitHub | Ed25519 key | `~/.ssh/id_ed25519_github` |
+
+## 1. Configuration
+
+Run from the repository root:
 
 ```sh
-mkdir -p -m 700 ~/.ssh
-cp -n ssh/config.example ~/.ssh/config
-chmod 600 ~/.ssh/config
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+zsh link.zsh --apply
 ```
 
-Replace NERSC_USER, SIRIUS_USER and SIRIUS_HOST using the corresponding
-User and HostName fields on the Pro. Sirius uses port 2222. Both systems
-use direct connections with agent forwarding off. Check the resolved
-settings before connecting. Verify first-use host fingerprints against
-the provider or administrator.
+If `~/.ssh/config` already exists, review and back it up
+before replacing it.
+
+Verify the configuration:
 
 ```sh
-for host in github.com nersc sirius; do
-  ssh -G "$host" | grep -E '^(hostname|user|port|identityfile|forwardagent) '
-done
+ls -l ~/.ssh/config
 ```
 
-## GitHub and Sirius
+## 2. NERSC
 
-For each missing key pair, run the corresponding command and set a
-passphrase. Decline any overwrite prompt.
+### Install sshproxy
+
+Download and install the macOS universal package from [NERSC](https://portal.nersc.gov/cfs/mfa/).
+
+The installer places `sshproxy` in `/usr/local/bin`.
+
+Verify the installation:
 
 ```sh
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_github
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_sirius
+which sshproxy
+sshproxy --help
 ```
 
-Add only the GitHub public key (.pub) to [GitHub SSH settings](https://github.com/settings/keys).
-Test with `ssh -T git@github.com` and look for your account name (success
-returns status 1). For Sirius, use the existing Pro session or the site
-administrator to authorize the Air's Sirius public key. Keep the Pro key.
-Test with `ssh sirius hostname`.
-
-## NERSC
-
-Keep the legacy NERSC v1.2.2 script in `bin/sshproxy` as a fallback only.
-
-Install the macOS universal sshproxy package from
-[NERSC](https://portal.nersc.gov/cfs/mfa/). Check `type -a sshproxy` for
-an old script masking /usr/local/bin/sshproxy. Run the following after
-setting the account name in the config. Complete MFA interactively.
+### Obtain an SSH certificate
 
 ```sh
-sshproxy -u "$(ssh -G nersc | awk '$1=="user" {print $2; exit}')"
+sshproxy -u siyizhao
+```
+
+When prompted for `Password+OTP`, enter the NERSC password immediately followed by the one-time password, without spaces.
+
+The client automatically generates the following files:
+
+- `~/.ssh/nersc` — private key
+- `~/.ssh/nersc-cert.pub` — SSH certificate
+
+No manual key generation is required.
+
+Check certificate validity:
+
+```sh
 ssh-keygen -L -f ~/.ssh/nersc-cert.pub
-ssh nersc hostname
 ```
 
-Repeat sshproxy at expiry (normally 24 hours). See the
-[MFA guide](https://docs.nersc.gov/connect/mfa/#sshproxy).
+### Connect
+
+```sh
+ssh nersc
+```
+
+On first connection, verify the host fingerprint against
+the [NERSC documentation](https://docs.nersc.gov/connect/).
+
+### Renew
+
+Certificates are valid for 24 hours by default.
+Request a new certificate when the current one expires:
+
+```sh
+sshproxy -u siyizhao
+```
+
+Reference: [NERSC Multi-Factor Authentication](https://docs.nersc.gov/connect/mfa/).
+
+## 3. Sirius
+
+### Generate a key pair
+
+```sh
+ssh-keygen -t ed25519 \
+  -C "sirius-$(hostname -s)" \
+  -f ~/.ssh/id_ed25519_sirius
+```
+
+Choose a passphrase when prompted.
+Do not overwrite an existing key pair.
+
+### Add the key to macOS Keychain
+
+```sh
+/usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519_sirius
+```
+
+### Register the public key
+
+Copy the public key on the new machine:
+
+```sh
+pbcopy < ~/.ssh/id_ed25519_sirius.pub
+```
+
+Log in to Sirius from an existing authorized machine
+and run the following commands on Sirius:
+
+```sh
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+nano ~/.ssh/authorized_keys
+```
+
+Append the new public key on a separate line.
+Preserve all existing authorized keys.
+
+### Connect
+
+Verify the host fingerprint on first connection.
+
+```sh
+ssh sirius
+```
+
+## 4. GitHub
+
+### Generate a key pair
+
+```sh
+ssh-keygen -t ed25519 \
+  -C "github-$(hostname -s)" \
+  -f ~/.ssh/id_ed25519_github
+```
+
+Choose a passphrase when prompted.
+Do not overwrite an existing key pair.
+
+### Add the key to macOS Keychain
+
+```sh
+/usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github
+```
+
+### Register the public key
+
+```sh
+pbcopy < ~/.ssh/id_ed25519_github.pub
+```
+
+Go to [GitHub SSH settings](https://github.com/settings/keys).
+
+1. Select **New SSH key**.
+2. Enter the machine name as the title.
+3. Select **Authentication Key**.
+4. Paste the public key and save.
+
+### Test the connection
+
+```sh
+ssh -T git@github.com
+```
+
+On first connection, verify the host fingerprint against
+[GitHub's published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints).
+
+Expected output:
+
+```text
+Hi SiyiZhao! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+## 5. Diagnostics
+
+Inspect the effective SSH configuration:
+
+```sh
+ssh -G nersc
+ssh -G sirius
+ssh -G github.com
+```
+
+List keys loaded in the SSH agent:
+
+```sh
+ssh-add -l
+```
+
+Enable verbose output when troubleshooting:
+
+```sh
+ssh -v nersc
+```

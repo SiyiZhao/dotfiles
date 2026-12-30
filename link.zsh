@@ -16,6 +16,7 @@ link_one() {
   elif [[ "$apply" == --apply ]]; then
     mkdir -p "${dst:h}"
     ln -s "$src" "$dst"
+    print "Linked $dst -> $src"
   else
     print "Would link $dst -> $src"
   fi
@@ -23,5 +24,6 @@ link_one() {
 link_one zsh/.zshrc .zshrc
 link_one git/.gitconfig .gitconfig
 link_one git/ignore .config/git/ignore
+link_one ssh/config .ssh/config
 link_one latexmk/.latexmkrc .latexmkrc
 exit $conflicts

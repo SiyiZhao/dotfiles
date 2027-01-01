@@ -21,6 +21,6 @@ Host github.com
   IdentitiesOnly yes
 
 # macOS Keychain
-Host github.com sirius
+Host *
   AddKeysToAgent yes
   UseKeychain yes

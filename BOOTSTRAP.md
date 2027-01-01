@@ -26,13 +26,16 @@ Install the following only when needed. If network access requires
 ### Install CLI tools and Python
 
 The [Brewfile](homebrew/Brewfile) installs gh, git-lfs, git-filter-repo, wget and uv. 
-Use uv to install Python 3.13 alongside existing environments.
+Use uv to install Python 3.13 alongside existing environments and make it the default for `python` and `python3` in new Zsh sessions.
+uv manages the Python executables and symlinks in `~/.local/bin`; do not copy those links between machines. The shared `.zshrc` puts this directory first in PATH and removes duplicate PATH entries.
 Follow each project's own Python version requirements.
 
 ```sh
 cd ~/Mars/dotfiles
 brew bundle install --file=homebrew/Brewfile --no-upgrade
-uv python install 3.13
+uv python install 3.13 --default
+source ~/.zshrc
+python3 --version
 uv run --no-project --python 3.13 python -V
 ```
 

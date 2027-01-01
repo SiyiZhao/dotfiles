@@ -1,3 +1,10 @@
+# GitHub
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github
+  IdentitiesOnly yes
+
 # NERSC
 Host nersc
   HostName perlmutter.nersc.gov
@@ -13,11 +20,11 @@ Host sirius
   IdentityFile ~/.ssh/id_ed25519_sirius
   IdentitiesOnly yes
 
-# GitHub
-Host github.com
-  HostName github.com
-  User git
-  IdentityFile ~/.ssh/id_ed25519_github
+# Ceres
+Host ceres
+  HostName 166.111.191.8
+  User zsy
+  IdentityFile ~/.ssh/id_ed25519_ceres
   IdentitiesOnly yes
 
 # macOS Keychain

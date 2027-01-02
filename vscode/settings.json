@@ -1,7 +1,7 @@
 {
   "workbench.colorTheme": "Monokai Dimmed",
-  "git.autofetch": true,
   "editor.unicodeHighlight.nonBasicASCII": false,
+  "git.autofetch": true,
   "git.confirmSync": false,
   "latex-workshop.latex.outDir": "%DIR%/build",
   "latex-workshop.latex.autoBuild.run": "onSave",

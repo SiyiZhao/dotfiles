@@ -41,7 +41,7 @@ uv run --no-project --python 3.13 python -V
 
 ### Link shared settings
 
-Preview the destinations for Zsh, Git, global ignore rules and LaTeXmk.
+Preview the destinations for Zsh, Git, global ignore rules, SSH, LaTeXmk and VS Code.
 
 ```sh
 zsh link.zsh
@@ -72,5 +72,5 @@ test -e ~/.oh-my-zsh || git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.g
 `brew install --cask mactex-no-gui`. Restart Terminal and VS Code.
 
 - Run `cd ~/Mars/dotfiles && zsh latexmk/check.zsh`. Expect `Page:1` for the Chinese test document.
-- Install LaTeX Workshop in VS Code. Merge [the settings](vscode/latex.json) into User Settings (JSON), preserving existing tools. Put latexmk first in the recipes list.
+- Install LaTeX Workshop in VS Code. [User settings](vscode/settings.json) are managed by `link.zsh`, including the latexmk recipe and `build/` output directory. Back up and review any existing user settings before linking.
 - Build a paper and check the PDF, citations and SyncTeX navigation. See [the project override](latexmk/README.md) for pdfLaTeX.

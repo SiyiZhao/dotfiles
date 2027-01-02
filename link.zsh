@@ -26,4 +26,5 @@ link_one git/.gitconfig .gitconfig
 link_one git/ignore .config/git/ignore
 link_one ssh/config .ssh/config
 link_one latexmk/.latexmkrc .latexmkrc
+link_one vscode/settings.json 'Library/Application Support/Code/User/settings.json'
 exit $conflicts

@@ -1,5 +1,9 @@
 # dotfiles
 
+Personal configuration files and environment setup.
+
+## Setup
+
 Start with the [Mac setup checklist](BOOTSTRAP.md).
 
 ## Modules

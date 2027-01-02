@@ -1,10 +1,8 @@
 # SSH
 
-Run all commands below from the repository root (`~/Mars/dotfiles`).
-
 Use a separate key pair or certificate on each machine.
 Never commit private keys, certificates or authentication tokens.
-Review and back up any existing `~/.ssh/config`, then link:
+Assuming the working directory is the repository root, review and back up any existing `~/.ssh/config`, then link:
 
 ```sh
 mkdir -p ~/.ssh

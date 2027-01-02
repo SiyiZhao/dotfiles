@@ -1,9 +1,7 @@
 # VS Code
 
-Run all commands below from the repository root (`~/Mars/dotfiles`).
-
 Install [VS Code](https://code.visualstudio.com/download) and the LaTeX Workshop extension if needed.
-Compare and back up any existing VS Code User Settings before linking:
+Assuming the working directory is the repository root, compare and back up any existing VS Code User Settings before linking:
 
 ```sh
 mkdir -p "$HOME/Library/Application Support/Code/User"

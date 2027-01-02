@@ -23,8 +23,6 @@ If network access requires [v2rayN](https://github.com/2dust/v2rayN/releases), s
 
 ## 2. Set up the shared environment with dotfiles
 
-Run all commands in this section from the repository root (`~/Mars/dotfiles`).
-
 ### Install CLI tools and Python
 
 The [Brewfile](homebrew/Brewfile) installs gh, git-lfs, git-filter-repo, wget and uv.

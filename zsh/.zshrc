@@ -1,3 +1,6 @@
+# Keep PATH entries unique
+typeset -U PATH path
+
 # Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="bira"
@@ -17,7 +20,7 @@ if [[ -x "$HOME/opt/anaconda3/bin/conda" ]]; then
   elif [[ -r "$HOME/opt/anaconda3/etc/profile.d/conda.sh" ]]; then
     source "$HOME/opt/anaconda3/etc/profile.d/conda.sh"
   else
-    export PATH="$HOME/opt/anaconda3/bin:$PATH"
+    path=("$HOME/opt/anaconda3/bin" $path)
   fi
   unset __conda_setup
 fi
@@ -29,9 +32,14 @@ elif [[ -x /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# User-installed command-line tools, including tools installed by uv.
-if [[ -r "$HOME/.local/bin/env" ]]; then
-  source "$HOME/.local/bin/env"
+# User-installed command-line tools
+if [[ -d "$HOME/.local/bin" ]]; then
+  path=("$HOME/.local/bin" $path)
+fi
+
+# LaTeX
+if [[ -d /Library/TeX/texbin ]]; then
+  path+=(/Library/TeX/texbin)
 fi
 
 # Put machine-specific settings and secrets here. This file is not managed by

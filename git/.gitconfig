@@ -1,11 +1,18 @@
-[pull]
-	rebase = false
+[user]
+    name = Siyi Zhao
+    email = siyizhao17@gmail.com
 
 [core]
 	quotepath = false
 
-[include]
-	path = ~/.gitconfig.local
+[pull]
+	rebase = false
+
+[filter "lfs"]
+    process = git-lfs filter-process
+    required = true
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
 
 [alias]
     overleaf-sync = "!f() { \
@@ -17,3 +24,6 @@
         git push overleaf main && \
         git push origin main; \
     }; f"
+
+[include]
+    path = ~/.gitconfig.local

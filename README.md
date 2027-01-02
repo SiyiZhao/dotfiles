@@ -1,6 +1,8 @@
 # dotfiles
 
 Start with the [Mac setup checklist](BOOTSTRAP.md).
+Module instructions assume the repository root as the working directory.
+Use `$PWD` in symlink source paths so their targets are absolute.
 
 ## Modules
 

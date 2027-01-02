@@ -11,8 +11,8 @@ Keep any apps you already have.
 | [Homebrew](https://brew.sh/) | Follow the official installation instructions and run the printed shell setup command. Check `brew --version`. |
 | [GitHub Desktop](https://desktop.github.com/download/) | Sign in and clone [dotfiles](https://github.com/SiyiZhao/dotfiles) via HTTPS into `~/Mars/dotfiles`. |
 
-Install the following only when needed. If network access requires
-[v2rayN](https://github.com/2dust/v2rayN/releases), set it up first.
+Install the following only when needed.
+If network access requires [v2rayN](https://github.com/2dust/v2rayN/releases), set it up first.
 
 | Use | Official downloads |
 | --- | --- |
@@ -23,11 +23,14 @@ Install the following only when needed. If network access requires
 
 ## 2. Set up the shared environment with dotfiles
 
+Run all commands in this section from the repository root (`~/Mars/dotfiles`).
+
 ### Install CLI tools and Python
 
 The [Brewfile](homebrew/Brewfile) installs gh, git-lfs, git-filter-repo, wget and uv.
 Use uv to install Python 3.13 alongside existing environments and make it the default for `python` and `python3` in new Zsh sessions.
-uv manages the Python executables and symlinks in `~/.local/bin`; do not copy those links between machines. The shared `.zshrc` puts this directory first in PATH and removes duplicate PATH entries.
+uv manages the Python executables and symlinks in `~/.local/bin`; do not copy those links between machines.
+The shared `.zshrc` puts this directory first in PATH and removes duplicate PATH entries.
 Follow each project's own Python version requirements.
 
 ```sh
@@ -44,9 +47,9 @@ Preview the destinations for Zsh, Git, global ignore rules, SSH, LaTeXmk and VS 
 zsh link.zsh
 ```
 
-Review conflicts, especially existing Git and VS Code user settings. The script
-keeps conflicting files, links other missing destinations, and exits nonzero
-if there are conflicts. Compare and back up originals before retrying.
+Review conflicts, especially existing Git and VS Code user settings.
+The script keeps conflicting files, links other missing destinations, and exits nonzero if there are conflicts.
+Compare and back up originals before retrying.
 
 ```sh
 mkdir -p ~/.ssh
@@ -64,17 +67,19 @@ git config --get user.name
 git config --get user.email
 ```
 
-Use `gh auth login` if needed. Follow the [SSH module](ssh/README.md)
-to register new keys and test GitHub, NERSC, Sirius and Ceres. Keep credentials
-and private keys outside Git.
+Use `gh auth login` if needed.
+Follow the [SSH module](ssh/README.md) to register new keys and test GitHub, NERSC, Sirius and Ceres.
+Keep credentials and private keys outside Git.
 
 ### Optional setup
 
 **Oh My Zsh** — Follow the [Zsh module](zsh/README.md) to install the optional framework.
 
-**LaTeX** — If you need TeX and have no existing distribution, run
-`brew install --cask mactex-no-gui`. Restart Terminal and VS Code.
+**LaTeX** — If you need TeX and have no existing distribution, run `brew install --cask mactex-no-gui`.
+Restart Terminal and VS Code.
 
-- Run `cd ~/Mars/dotfiles && zsh latexmk/check.zsh`. Expect `Page:1` for the Chinese test document.
+- Run `zsh latexmk/check.zsh`.
+  Expect `Page:1` for the Chinese test document.
 - Follow the [VS Code module](vscode/README.md) to enable LaTeX Workshop and verify the shared settings.
-- Build a paper and check the PDF, citations and SyncTeX navigation. See [the project override](latexmk/README.md) for pdfLaTeX.
+- Build a paper and check the PDF, citations and SyncTeX navigation.
+  See [the project override](latexmk/README.md) for pdfLaTeX.

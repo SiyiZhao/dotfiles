@@ -3,10 +3,10 @@
     email = siyizhao17@gmail.com
 
 [core]
-	quotepath = false
+    quotepath = false
 
 [pull]
-	rebase = false
+    rebase = false
 
 [filter "lfs"]
     process = git-lfs filter-process

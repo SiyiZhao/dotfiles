@@ -1,10 +1,18 @@
 # Zsh
 
-The tracked Zsh configuration lives at `zsh/.zshrc`.
-Link it into the home directory so changes made in this repository take effect in new interactive shells:
+From the repository root, compare and back up any existing `~/.zshrc`, then link:
 
 ```sh
-ln -s "zsh/.zshrc" "$HOME/.zshrc"
+ln -s "$PWD/zsh/.zshrc" "$HOME/.zshrc"
 ```
 
-Machine-specific settings and secrets belong in `~/.zshrc.local`, which is loaded automatically when present and is not stored in this repository.
+Install the optional Oh My Zsh framework if wanted:
+
+```sh
+test -e ~/.oh-my-zsh || git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+source ~/.zshrc
+```
+
+The shared configuration supports optional Conda, Homebrew and user-installed
+CLI tools. It deduplicates `PATH` and prefers `~/.local/bin`. Machine-specific
+settings can remain in `~/.zshrc.local`; do not commit them.

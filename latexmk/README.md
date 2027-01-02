@@ -1,17 +1,25 @@
 # LaTeXmk
 
-Shared LaTeXmk configuration lives at `latexmk/.latexmkrc`: it selects XeLaTeX (needed by ctex / xeCJK / fontspec documents), writes output to `build/`, and enables SyncTeX. 
-Link it into the home directory:
+Install MacTeX if TeX is missing:
 
 ```sh
-ln -s "latexmk/.latexmkrc" "$HOME/.latexmkrc"
+brew install --cask mactex-no-gui
 ```
 
-LaTeXmk reads `~/.latexmkrc` first and a project's own `.latexmkrc` afterwards, so a project overrides the defaults. 
-For a pdfLaTeX-only paper, add a local `.latexmkrc` with:
+From the repository root, compare and back up any existing `~/.latexmkrc`,
+then link the configuration and run the smoke test:
+
+```sh
+ln -s "$PWD/latexmk/.latexmkrc" "$HOME/.latexmkrc"
+zsh latexmk/check.zsh
+```
+
+Expect `Page:1`. The shared configuration uses XeLaTeX, `build/` output and
+SyncTeX. A project's own `.latexmkrc` is loaded after the home file. For a
+pdfLaTeX-only paper, set the project override:
 
 ```perl
 $pdflatex = 'pdflatex -synctex=1 %O %S';
 ```
 
-The VS Code LaTeX Workshop setup passes `-outdir=build` explicitly, which takes precedence over `$out_dir` for editor builds; the home file mainly fixes the engine and the location used by manual `latexmk` runs.
+For editor compilation, see [VS Code](../vscode/README.md).

@@ -1,15 +1,15 @@
 # Homebrew
 
-Selected packages are managed in `homebrew/Brewfile`. 
-With Homebrew installed, run from the repository root:
+Install [Homebrew](https://brew.sh/) if needed and follow its shell setup
+instructions. The [Brewfile](Brewfile) is a curated list, not a full inventory.
+From the repository root:
 
 ```sh
-# Check installed packages without requiring upgrades.
 brew bundle check --file=homebrew/Brewfile --no-upgrade
-
-# Install the selected packages.
 brew bundle install --file=homebrew/Brewfile --no-upgrade
+uv python install 3.13 --default
 ```
 
-This is a curated list, not a full inventory. 
-Avoid `brew bundle cleanup`, which can remove installed packages omitted from the file.
+Use each project's required Python version; the shared Zsh configuration puts
+`~/.local/bin` first. Avoid `brew bundle cleanup`, which may remove packages
+omitted from the file.
